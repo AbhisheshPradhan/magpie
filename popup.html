@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Magpie</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #0f766e;
+        --ok: #15803d;
+        --err: #b91c1c;
+        --muted: #6b7280;
+        --line: #d1d5db;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --muted: #9ca3af;
+          --line: #374151;
+        }
+      }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 14px 16px 12px;
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .dot.spin {
+        animation: pulse 0.9s ease-in-out infinite;
+      }
+      .dot.ok {
+        background: var(--ok);
+      }
+      .dot.err {
+        background: var(--err);
+      }
+    .dot.soft { background: #64748b; }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.35;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .detail {
+        margin: 8px 0 0 22px;
+        color: var(--muted);
+        font-size: 13px;
+        word-break: break-word;
+      }
+      .detail b {
+        color: inherit;
+        font-weight: 600;
+      }
+      .detail:empty {
+        display: none;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .foot a {
+        color: var(--accent);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .foot a:hover {
+        text-decoration: underline;
+      }
+      kbd {
+        font:
+          11px ui-monospace,
+          Menlo,
+          monospace;
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="status">
+      <span id="dot" class="dot spin"></span><span id="msg">Copying JD…</span>
+    </div>
+    <div id="detail" class="detail"></div>
+    <div class="foot">
+      <span id="hint"
+        ><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> copies without this
+        popup</span
+      >
+      <a id="settings">Settings</a>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

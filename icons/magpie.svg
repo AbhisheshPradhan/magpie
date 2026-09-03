@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Magpie: black silhouette on white tile, white belly + wing bar. Legible at 16px. -->
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+  <g fill="#000000">
+    <!-- tail -->
+    <path d="M40 74 L6 116 L20 120 L54 86 Z"/>
+    <!-- body -->
+    <ellipse cx="60" cy="68" rx="34" ry="24"/>
+    <!-- neck + head -->
+    <path d="M70 52 C70 40 76 30 88 30 C100 30 104 40 102 48 L92 60 Z"/>
+    <circle cx="88" cy="42" r="15"/>
+    <!-- beak -->
+    <path d="M98 38 L122 44 L98 50 Z"/>
+    <!-- legs -->
+    <path d="M52 90 L48 106 L54 106 L56 90 Z"/>
+    <path d="M66 90 L64 106 L70 106 L70 90 Z"/>
+  </g>
+  <!-- white belly -->
+  <path fill="#ffffff" d="M34 74 C44 84 74 86 88 76 C82 90 48 92 34 74 Z"/>
+  <!-- white wing bar -->
+  <path fill="#ffffff" d="M42 60 C54 52 70 54 80 62 C68 64 54 66 42 60 Z"/>
+  <!-- eye -->
+  <circle cx="92" cy="39" r="3.5" fill="#ffffff"/>
+</svg>

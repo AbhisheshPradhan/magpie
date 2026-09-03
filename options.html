@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Magpie settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #0f766e;
+        --muted: #6b7280;
+        --line: #d1d5db;
+        --bg2: #f3f4f6;
+        --err: #b91c1c;
+        --ok: #15803d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --line: #374151;
+          --bg2: #1f2937;
+          --muted: #9ca3af;
+        }
+      }
+      body {
+        font:
+          14px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        max-width: 860px;
+        margin: 32px auto;
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      h1 small {
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 13px;
+        margin-left: 8px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 32px 0 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      h2 code {
+        font-size: 15px;
+      }
+      p.hint {
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      .site {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 16px 4px;
+        margin-bottom: 16px;
+      }
+      .field {
+        display: grid;
+        grid-template-columns: 110px 1fr auto;
+        gap: 8px 12px;
+        align-items: start;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+      }
+      .field:first-of-type {
+        border-top: 0;
+      }
+      .field label {
+        font-weight: 600;
+        padding-top: 6px;
+      }
+      .field label span {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        font:
+          13px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        resize: vertical;
+      }
+      textarea.overridden {
+        border-color: var(--accent);
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 2px;
+      }
+      button {
+        font: inherit;
+        font-size: 13px;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg2);
+        color: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      button.primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      button.danger:hover {
+        border-color: var(--err);
+        color: var(--err);
+      }
+      .result {
+        grid-column: 2 / 4;
+        font:
+          12px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: var(--bg2);
+        border-radius: 6px;
+        padding: 8px 10px;
+        max-height: 140px;
+        overflow: auto;
+      }
+      .result:empty {
+        display: none;
+      }
+      .result.err {
+        color: var(--err);
+      }
+      .result .meta {
+        color: var(--muted);
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 0 7px;
+        margin-left: 6px;
+        vertical-align: 1px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .row input {
+        font: inherit;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        min-width: 240px;
+      }
+      #status {
+        position: fixed;
+        top: 12px;
+        right: 16px;
+        color: var(--ok);
+        font-weight: 600;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      #status.show {
+        opacity: 1;
+      }
+      #template {
+        min-height: 200px;
+      }
+      .tpl-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      kbd {
+        font:
+          12px ui-monospace,
+          Menlo,
+          monospace;
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Magpie <small>copy job descriptions from LinkedIn, Indeed and Seek</small></h1>
+    <p class="hint">
+      Selectors are tried top to bottom; the first match wins. When a site
+      changes its markup, add the new selector on the first line and keep the
+      old one for pages that haven't updated yet. Prefer
+      <code>data-testid</code> / <code>data-automation</code> / ids over class
+      names. Changes save automatically and sync across your Chrome profile.
+      Shortcut: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>
+      (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> on Mac) — change it at
+      <code>chrome://extensions/shortcuts</code>.
+    </p>
+
+    <div id="sites"></div>
+
+    <div class="row">
+      <input
+        id="new-host"
+        type="text"
+        placeholder="add a site, e.g. linkedin.com"
+        spellcheck="false"
+      />
+      <button id="add-host">Add site</button>
+    </div>
+
+    <h2>Prompt template</h2>
+    <p class="hint">
+      Placeholders: <code>{{company}}</code> <code>{{title}}</code>
+      <code>{{location}}</code> <code>{{url}}</code>
+      <code>{{description}}</code>. Missing values render as
+      <code>(unknown)</code>.
+    </p>
+    <textarea id="template" spellcheck="false"></textarea>
+    <div class="tpl-actions">
+      <button id="reset-template">Reset to default</button>
+    </div>
+
+    <div id="status">Saved ✓</div>
+
+    <template id="site-tpl">
+      <section class="site">
+        <h2>
+          <code class="host"></code
+          ><span class="pill site-pill" hidden>overridden</span>
+          <span style="flex: 1"></span>
+          <button class="remove-site danger">Remove site</button>
+        </h2>
+        <div class="fields"></div>
+      </section>
+    </template>
+
+    <template id="field-tpl">
+      <div class="field">
+        <label><b class="name"></b><span class="desc"></span></label>
+        <textarea rows="2" spellcheck="false"></textarea>
+        <div class="actions">
+          <button class="test">Test on this tab</button>
+          <button class="reset">Reset to default</button>
+        </div>
+        <div class="result"></div>
+      </div>
+    </template>
+
+    <script src="extract.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
