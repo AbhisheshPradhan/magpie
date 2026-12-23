@@ -66,7 +66,11 @@ markdown so the structure survives.
 
 Both the search-results split view and the standalone job page work. On
 Indeed's split view the source URL is normalised to a stable `viewjob?jk=`
-link; on LinkedIn to `/jobs/view/<id>/`.
+link; on LinkedIn to `/jobs/view/<id>/`; on Seek to `/job/<id>`.
+
+On Seek, the **View job description** dialog works too: the pill appears when
+the dialog opens and copies from it in preference to any job open behind it.
+The dialog doesn't show a location, so that field comes out as `(unknown)`.
 
 ## Settings
 

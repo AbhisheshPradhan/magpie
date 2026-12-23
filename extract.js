@@ -13,11 +13,30 @@
   // A site may also set `path`, a pathname prefix it is limited to ("/jobs/").
   const FIELDS = ["title", "company", "location", "description"];
 
+  // Seek's "View job description" dialog comes first: it carries no
+  // data-automation hooks and its classes are hashed, so it is matched by id
+  // and structure. While it is closed these miss and the job-page selectors
+  // apply. Location isn't in the dialog; the :has() guard stops it borrowing
+  // the location of a different job open behind the dialog.
+  const SEEK_DIALOG = '#jobDescription[role="dialog"]:not([aria-hidden="true"])';
   const SEEK = {
-    title: ['[data-automation="job-detail-title"]', "h1"],
-    company: ['[data-automation="advertiser-name"]'],
-    location: ['[data-automation="job-detail-location"]'],
-    description: ['[data-automation="jobAdDetails"]'],
+    title: [
+      `${SEEK_DIALOG} h2`,
+      '[data-automation="job-detail-title"]',
+      "h1",
+    ],
+    company: [
+      `${SEEK_DIALOG} h2 + div`,
+      '[data-automation="advertiser-name"]',
+    ],
+    location: [
+      `body:not(:has(${SEEK_DIALOG})) [data-automation="job-detail-location"]`,
+    ],
+    description: [
+      `${SEEK_DIALOG} div:has(> p, > ul)`,
+      SEEK_DIALOG,
+      '[data-automation="jobAdDetails"]',
+    ],
   };
 
   const DEFAULTS = {
@@ -32,12 +51,20 @@
           '[data-testid="inlineHeader-companyName"]',
           '[data-company-name="true"]',
         ],
+        // "Job details" box: rows carry no testids, so the location row is
+        // the one with the map-pin icon (matched by the start of its path).
         location: [
+          '[data-testid="structured-job-summary"] > div:has(path[d^="M11.9984 21.4924"])',
           '[data-testid="inlineHeader-companyLocation"]',
           '[data-testid="jobsearch-JobInfoHeader-companyLocation"]',
           '[data-testid="job-location"]',
         ],
-        description: ["#jobDescriptionText"],
+        // Same markup on the job page and the home/search split view.
+        description: [
+          '[data-testid="viewjob-job-content"] .simple-job-description-html',
+          '[data-testid="viewjob-job-content"] .react-native-html-content',
+          "#jobDescriptionText",
+        ],
       },
       // Seek serves both seek.com.au and au.seek.com; same markup.
       "seek.com": SEEK,
@@ -394,6 +421,14 @@
     if (/(^|\.)linkedin\.com$/i.test(u.hostname)) {
       const id = u.searchParams.get("currentJobId");
       if (id) return `${u.origin}/jobs/view/${id}/`;
+    }
+    // Seek: search results carry the job in ?jobId=; the apply flow lives
+    // under /job/<id>/apply. Both become /job/<id>.
+    if (/(^|\.)seek\.com(\.au)?$/i.test(u.hostname)) {
+      const id =
+        u.searchParams.get("jobId") ||
+        (u.pathname.match(/^\/job\/(\d+)/) || [])[1];
+      if (id) return `${u.origin}/job/${id}`;
     }
     return u.origin + u.pathname;
   }

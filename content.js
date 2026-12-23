@@ -193,6 +193,13 @@
     </style><button type="button" title="Copy JD (Ctrl+Shift+J)"><span>Copy JD</span><kbd>${
       /Mac/.test(navigator.platform) ? "⌘⇧J" : "Ctrl⇧J"
     }</kbd></button>`;
+    // Modal dialogs (Seek's job description) close on a press outside them;
+    // keep the press from reaching the page so the dialog is still open when
+    // the click extracts from it.
+    for (const type of ["pointerdown", "mousedown", "touchstart"])
+      root
+        .querySelector("button")
+        .addEventListener(type, (e) => e.stopPropagation());
     root.querySelector("button").addEventListener("click", async (e) => {
       e.preventDefault();
       e.stopPropagation();

@@ -15,14 +15,30 @@ async function hostPatterns() {
   );
 }
 
-async function rebuildMenu() {
-  await chrome.contextMenus.removeAll();
-  chrome.contextMenus.create({
-    id: MENU_ID,
-    title: "Copy JD",
-    contexts: ["page", "selection"],
-    documentUrlPatterns: await hostPatterns(),
+// Rebuilds are chained: onInstalled and a storage change can fire together,
+// and two interleaved removeAll/create pairs would create the id twice.
+let menuQueue = Promise.resolve();
+function rebuildMenu() {
+  menuQueue = menuQueue.then(async () => {
+    const patterns = await hostPatterns();
+    await chrome.contextMenus.removeAll();
+    await new Promise((resolve) =>
+      chrome.contextMenus.create(
+        {
+          id: MENU_ID,
+          title: "Copy JD",
+          contexts: ["page", "selection"],
+          documentUrlPatterns: patterns,
+        },
+        () => {
+          if (chrome.runtime.lastError)
+            console.warn("[magpie] menu:", chrome.runtime.lastError.message);
+          resolve();
+        },
+      ),
+    );
   });
+  return menuQueue;
 }
 
 chrome.runtime.onInstalled.addListener(rebuildMenu);
