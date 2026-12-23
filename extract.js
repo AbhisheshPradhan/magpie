@@ -103,7 +103,8 @@
       },
     },
     template:
-      "Write me a cover letter for this role.\n\n" +
+      "Write me a cover letter for this role. " +
+      "Put the whole letter in a single code block so I can copy it with one click.\n\n" +
       "Company: {{company}}\nTitle: {{title}}\nLocation: {{location}}\nSource: {{url}}\n\n" +
       "---\n\n{{description}}",
   };

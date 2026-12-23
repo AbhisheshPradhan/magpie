@@ -37,7 +37,7 @@ description. That works on any site, not only the supported ones.
 What lands on the clipboard, with the default template:
 
 ```
-Write me a cover letter for this role.
+Write me a cover letter for this role. Put the whole letter in a single code block so I can copy it with one click.
 
 Company: Megaport
 Title: Frontend Software Engineer
